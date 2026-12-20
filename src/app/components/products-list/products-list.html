@@ -2,21 +2,21 @@
   <div class="mx-auto max-w-7xl">
     <h2 class="mb-8 text-3xl font-bold text-gray-900">Products</h2>
 
-    @if (isLoading) {
+    @if (isLoading()) {
       <div class="py-16 text-center text-gray-500">Loading products...</div>
     }
 
-    @if (errorMessage) {
+    @if (errorMessage()) {
       <div class="rounded-lg bg-red-50 p-4 text-red-600">
-        {{ errorMessage }}
+        {{ errorMessage() }}
 
         <button (click)="fetchProducts()" class="ml-3 font-semibold underline">Retry</button>
       </div>
     }
 
-    @if (!isLoading && !errorMessage) {
+    @if (!isLoading() && !errorMessage()) {
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        @for (product of products; track product.id) {
+        @for (product of products(); track product.id) {
           <div
             class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           >

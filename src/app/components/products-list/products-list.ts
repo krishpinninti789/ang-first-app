@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product.model';
 
@@ -10,25 +10,25 @@ import { Product } from '../../models/product.model';
 })
 export class ProductsList implements OnInit {
   private productService = inject(ProductService);
-  products: Product[] = [];
-  isLoading = false;
-  errorMessage: string | null = null;
+  products = signal<Product[]>([]);
+  isLoading = signal(false);
+  errorMessage = signal<string | null>(null);
 
   ngOnInit(): void {
     this.fetchProducts();
   }
   fetchProducts(): void {
-    this.isLoading = true;
-    this.errorMessage = null;
+    this.isLoading.set(true);
+    this.errorMessage.set(null);
 
     this.productService.getProducts().subscribe({
       next: (response) => {
-        this.products = response.products;
-        this.isLoading = false;
+        this.products.set(response.products);
+        this.isLoading.set(false);
       },
       error: () => {
-        this.errorMessage = 'Failed to fetch products. Please try again.';
-        this.isLoading = false;
+        this.errorMessage.set('Failed to fetch products. Please try again.');
+        this.isLoading.set(false);
       },
     });
   }
