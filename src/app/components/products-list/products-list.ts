@@ -1,9 +1,9 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product.model';
-
+import { ProductDetails } from '../product-details/product-details';
 @Component({
-  imports: [],
+  imports: [ProductDetails],
   selector: 'app-products-list',
   styleUrl: './products-list.css',
   templateUrl: './products-list.html',
@@ -13,6 +13,9 @@ export class ProductsList implements OnInit {
   products = signal<Product[]>([]);
   isLoading = signal(false);
   errorMessage = signal<string | null>(null);
+
+  // Currently selected product
+  selectedProduct = signal<Product | null>(null);
 
   ngOnInit(): void {
     this.fetchProducts();
@@ -31,5 +34,11 @@ export class ProductsList implements OnInit {
         this.isLoading.set(false);
       },
     });
+  }
+  openProduct(product: Product): void {
+    this.selectedProduct.set(product);
+  }
+  closeProductDetails(): void {
+    this.selectedProduct.set(null);
   }
 }
